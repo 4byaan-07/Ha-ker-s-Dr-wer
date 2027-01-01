@@ -3,7 +3,7 @@
    installed app automatically. Network-first for pages/API so new
    versions arrive fast; cache-first for hashed assets; stale-while-
    revalidate for catalog data so the library works offline. */
-const VERSION = 'hd-v3';
+const VERSION = 'hd-v4';
 const SHELL_CACHE = `${VERSION}-shell`;
 const DATA_CACHE = `${VERSION}-data`;
 const ASSET_CACHE = `${VERSION}-assets`;

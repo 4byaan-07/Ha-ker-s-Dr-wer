@@ -104,7 +104,7 @@ export function MuseAssistant({
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        aria-label={open ? 'Close Muse assistant' : 'Open Muse assistant'}
+        aria-label={open ? 'Close Null ∅ assistant' : 'Open Null ∅ assistant'}
         aria-expanded={open}
         className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border-2 border-[#d01024] bg-[#141416]/95 py-1.5 pl-1.5 pr-4 shadow-2xl shadow-black/60 backdrop-blur transition-transform hover:scale-105"
       >
@@ -114,23 +114,23 @@ export function MuseAssistant({
           className="h-10 w-10 rounded-full object-cover"
           loading="lazy"
         />
-        <span className="text-sm font-bold text-[#faf9f6]">Muse</span>
+        <span className="text-sm font-bold text-[#faf9f6]">Null <span className="text-[#d01024]">∅</span></span>
       </button>
 
       {open && (
         <section
-          aria-label="Muse assistant"
+          aria-label="Null ∅ assistant"
           className="fixed bottom-20 right-4 sm:right-5 z-40 w-[calc(100%-2rem)] max-w-[360px] max-h-[72vh] overflow-y-auto rounded-2xl border border-white/10 bg-[#141416] p-5 shadow-2xl shadow-black/70"
         >
           <div className="flex items-start gap-3">
             <img
               src="/muse-avatar.svg"
-              alt="Muse"
+              alt="Null ∅"
               className="h-12 w-12 rounded-full object-cover border-2 border-[#d01024]"
             />
             <div className="min-w-0 flex-1">
               <h2 className="font-extrabold tracking-tight text-[#faf9f6]">
-                Hey buddy, Muse here 🎩
+                Hey buddy, Null <span className="text-[#d01024]">∅</span> here 🎩
               </h2>
               <p className="text-xs leading-relaxed text-[#8e8e95]">
                 Built-in helper for <BrandName /> — picks from your library and drawer, works
@@ -140,7 +140,7 @@ export function MuseAssistant({
             <button
               type="button"
               onClick={() => setOpen(false)}
-              aria-label="Close Muse assistant"
+              aria-label="Close Null ∅ assistant"
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md hover:bg-[#232325]"
             >
               <X className="h-4 w-4" aria-hidden="true" />
