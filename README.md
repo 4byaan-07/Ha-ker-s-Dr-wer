@@ -2,6 +2,12 @@
 
 A curated, full-stack cybersecurity research library, interactive reader, bug bounty disclosure archive, and CVE lookup workspace featuring **6,481+ indexed books**, unlimited live open-access book discovery, **440 public vulnerability disclosures**, and a local-first study system.
 
+**▶️ Live app: https://hackers-drawer.vercel.app**
+
+Guest mode default hai — Google login (Supabase) setup-ready hai, dekho
+[SUPABASE-SETUP.md](SUPABASE-SETUP.md). License: © 2027 Abyaan Basit, All
+Rights Reserved — see [LICENSE](LICENSE). Do not copy or republish.
+
 Created by **[Abyaan Basit](https://zer0-day.ai.studio)** ([GitHub](https://github.com/4byaan-07) · [LinkedIn](https://linkedin.com/in/4byaan) · [CV / Bio Data](https://github.com/4byaan-07/My-bio-Data)).
 
 ---
