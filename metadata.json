@@ -1,0 +1,6 @@
+{
+  "name": "Ha¢ker's Dr@wer — Cybersecurity Library",
+  "description": "Ha¢ker's Dr@wer: cybersecurity library, bug bounty & CVE archive, hands-on labs, and online book reader curated by Abyaan Basit.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
