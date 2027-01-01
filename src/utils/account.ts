@@ -62,10 +62,10 @@ export function saveProfile(ns: string, profile: ProfileState): void {
 // Validate + downscale an uploaded profile picture to a small data URL.
 export async function processAvatarUpload(file: File): Promise<string> {
   if (!['image/png', 'image/jpeg', 'image/webp'].includes(file.type)) {
-    throw new Error('Sirf PNG, JPG ya WebP image choose karo.');
+    throw new Error('Please choose a PNG, JPG or WebP image.');
   }
   if (file.size > 2 * 1024 * 1024) {
-    throw new Error('Image 2MB se chhoti honi chahiye.');
+    throw new Error('The image must be smaller than 2MB.');
   }
   const bitmap = await createImageBitmap(file);
   const size = 256;
@@ -73,7 +73,7 @@ export async function processAvatarUpload(file: File): Promise<string> {
   canvas.width = size;
   canvas.height = size;
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Image process nahi ho saki.');
+  if (!ctx) throw new Error('The image could not be processed.');
   const side = Math.min(bitmap.width, bitmap.height);
   ctx.drawImage(
     bitmap,

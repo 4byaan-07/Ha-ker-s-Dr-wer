@@ -54,9 +54,9 @@ export function AccountSheet({
     try {
       const dataUrl = await processAvatarUpload(file);
       onProfileChange({ customAvatarDataUrl: dataUrl });
-      setMessage('Profile picture update ho gayi ✅');
+      setMessage('Profile picture updated ✅');
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : 'Image upload nahi ho saki.');
+      setMessage(e instanceof Error ? e.message : 'The image could not be uploaded.');
     }
   };
 
@@ -100,7 +100,7 @@ export function AccountSheet({
           <div className="min-w-0">
             <div className="font-bold truncate">{user ? user.name : 'Guest Reader'}</div>
             <div className="text-sm text-[#bdbdc3] truncate">
-              {user ? user.email : 'Guest mode — sab features free, data isi device par'}
+              {user ? user.email : 'Guest mode — all features free, data stays on this device'}
             </div>
             <div className="text-xs text-[#8e8e95] mt-0.5">{syncStatus}</div>
           </div>
@@ -113,13 +113,12 @@ export function AccountSheet({
             onClick={handleLogin}
             className="mt-6 w-full rounded-[4px] bg-[#faf9f6] px-4 py-3 text-sm font-bold text-[#111113] transition-colors hover:bg-white disabled:opacity-60"
           >
-            {busy ? 'Google khul raha hai…' : 'Continue with Google'}
+            {busy ? 'Opening Google…' : 'Continue with Google'}
           </button>
         )}
         {!user && !configured && (
           <p className="mt-2 text-xs leading-relaxed text-[#8e8e95]">
-            Google login setup abhi pending hai. Guest mode mein app poori tarah
-            chalegi, koi feature locked nahi hai.
+            Google login setup is still pending. The app works fully in Guest mode — no feature is locked.
           </p>
         )}
 
@@ -128,8 +127,8 @@ export function AccountSheet({
         </h3>
         <p className="mt-1 text-sm text-[#bdbdc3]">
           {user
-            ? 'Picture Google account se aayi hai. Chaaho to apni picture laga sakte ho.'
-            : 'Apni picture laga sakte ho, ye isi device par save hogi.'}
+            ? 'This picture comes from your Google account. You can replace it with your own picture if you like.'
+            : 'You can add your own picture. It will be saved on this device.'}
         </p>
         <input
           ref={fileRef}
@@ -149,7 +148,7 @@ export function AccountSheet({
             className="inline-flex items-center gap-2 rounded-[4px] bg-[#d01024] px-3.5 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#e5192d]"
           >
             <Camera className="h-4 w-4" aria-hidden="true" />
-            Picture change karo
+            Change picture
           </button>
           {profile.customAvatarDataUrl && (
             <button
@@ -158,14 +157,14 @@ export function AccountSheet({
                 onProfileChange({ customAvatarDataUrl: '' });
                 setMessage(
                   user
-                    ? 'Google wali picture wapas lag gayi ✅'
-                    : 'Custom picture hata di gayi ✅'
+                    ? 'Google picture restored ✅'
+                    : 'Custom picture removed ✅'
                 );
               }}
               className="inline-flex items-center gap-2 rounded-[4px] bg-[#232325] px-3.5 py-2.5 text-sm font-bold text-[#faf9f6] transition-colors hover:bg-[#2c2c2f]"
             >
               <RotateCcw className="h-4 w-4" aria-hidden="true" />
-              {user ? 'Google picture use karo' : 'Picture hatao'}
+              {user ? 'Use Google picture' : 'Remove picture'}
             </button>
           )}
         </div>

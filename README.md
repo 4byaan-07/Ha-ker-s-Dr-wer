@@ -4,7 +4,7 @@ A curated, full-stack cybersecurity research library, interactive reader, bug bo
 
 **▶️ Live app: https://hackers-drawer.vercel.app**
 
-Guest mode default hai — Google login (Supabase) setup-ready hai, dekho
+Guest mode is the default — Google login (Supabase) is setup-ready, see
 [SUPABASE-SETUP.md](SUPABASE-SETUP.md). License: © 2027 Abyaan Basit, All
 Rights Reserved — see [LICENSE](LICENSE). Do not copy or republish.
 

@@ -211,7 +211,7 @@ export default function App() {
     if (!user || !isSupabaseConfigured()) return;
     if (!navigator.onLine) {
       markSyncPending();
-      setSyncStatus('Offline · changes queue mein hain');
+      setSyncStatus('Offline · changes are queued');
       return;
     }
     try {
@@ -228,7 +228,7 @@ export default function App() {
       setSyncStatus('Synced ✅');
     } catch {
       markSyncPending();
-      setSyncStatus('Sync pending · dobara try hoga');
+      setSyncStatus('Sync pending · will retry');
     }
   }, []);
 
@@ -280,7 +280,7 @@ export default function App() {
       }
       setSyncStatus('Synced ✅');
     } catch {
-      setSyncStatus('Offline · local data safe hai');
+      setSyncStatus('Offline · local data is safe');
     }
   }, []);
 
@@ -303,7 +303,7 @@ export default function App() {
 
   const handleGoogleLogin = async (): Promise<string | null> => {
     if (!isSupabaseConfigured()) {
-      return 'Google login ka setup abhi pending hai. Guest mode mein sab features chal rahe hain, data isi device par safe hai.';
+      return 'Google login setup is still pending. All features work in Guest mode, and your data stays safe on this device.';
     }
     try {
       const client = await getSupabaseClient();
@@ -311,9 +311,9 @@ export default function App() {
         provider: 'google',
         options: { redirectTo: window.location.origin + window.location.pathname },
       });
-      return error ? 'Google login start nahi ho saka, dobara try karo.' : null;
+      return error ? 'Google login could not start. Please try again.' : null;
     } catch {
-      return 'Google login start nahi ho saka, dobara try karo.';
+      return 'Google login could not start. Please try again.';
     }
   };
 
