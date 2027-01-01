@@ -121,7 +121,20 @@ export function getSupabaseClient(): Promise<SupabaseClient> {
       script.onload = () => {
         const lib = (window as unknown as { supabase?: { createClient: Function } }).supabase;
         if (!lib) return reject(new Error('supabase-load-failed'));
-        resolve(lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) as SupabaseClient);
+        resolve(
+          lib.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+            auth: {
+              // PKCE returns ?code= in the query string instead of a long
+              // #access_token hash. The hash form collided with this app's
+              // hash routing and made Android reopen the installed app as
+              // a desktop-style browser page after Google sign-in.
+              flowType: 'pkce',
+              detectSessionInUrl: true,
+              persistSession: true,
+              autoRefreshToken: true,
+            },
+          }) as SupabaseClient
+        );
       };
       script.onerror = () => reject(new Error('supabase-load-failed'));
       document.head.appendChild(script);
@@ -173,3 +186,27 @@ export const hasSyncPending = (): boolean => {
     return false;
   }
 };
+
+// After Google sign-in returns to the app, remove auth parameters from
+// the address bar and land back inside the app scope (#home). Keeping
+// the return URL clean and same-origin is what lets Android reopen the
+// installed standalone app instead of a desktop-style browser tab.
+export function cleanAuthReturnUrl(): void {
+  try {
+    const url = new URL(window.location.href);
+    const hasAuthQuery =
+      url.searchParams.has('code') ||
+      url.searchParams.has('auth') ||
+      url.searchParams.has('error') ||
+      url.searchParams.has('error_description');
+    const hasAuthHash =
+      url.hash.includes('access_token=') ||
+      url.hash.includes('refresh_token=') ||
+      url.hash.includes('error_description=');
+    if (hasAuthQuery || hasAuthHash) {
+      window.history.replaceState(null, '', `${url.origin}/#home`);
+    }
+  } catch {
+    // ignore: layout must never break because of URL cleanup
+  }
+}

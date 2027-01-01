@@ -221,7 +221,7 @@ export function Header({
                 <User className="h-4 w-4 text-[#bdbdc3]" aria-hidden="true" />
               </span>
             )}
-            <span className="font-bold">{accountName}</span>
+            <span className="font-bold max-w-[140px] truncate">{accountName}</span>
             <span className="text-sm text-[#8e8e95]">Account &amp; Settings</span>
           </button>
           <div className="flex items-center gap-3 pt-2 mt-1 border-t border-white/10">

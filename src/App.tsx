@@ -59,6 +59,7 @@ import {
   sanitizeProfile,
   saveProfile,
   userFromSession,
+  cleanAuthReturnUrl,
 } from './utils/account';
 import {
   calculateReadingStreak,
@@ -293,6 +294,7 @@ export default function App() {
     getSupabaseClient()
       .then(async (client) => {
         const { data } = await client.auth.getSession();
+        cleanAuthReturnUrl();
         await applyUser(userFromSession(data.session));
         const sub = client.auth.onAuthStateChange((_e, session) => {
           void applyUser(userFromSession(session));
@@ -311,7 +313,7 @@ export default function App() {
       const client = await getSupabaseClient();
       const { error } = await client.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: window.location.origin + window.location.pathname },
+        options: { redirectTo: `${window.location.origin}/?auth=google` },
       });
       return error ? 'Google login could not start. Please try again.' : null;
     } catch {
