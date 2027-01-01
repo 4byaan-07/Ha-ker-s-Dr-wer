@@ -7,6 +7,7 @@ import { BrowseView } from './components/BrowseView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { LicenseGate, hasAcceptedLicense } from './components/LicenseGate';
 import { MuseAssistant } from './components/MuseAssistant';
 import { UpdateToast } from './components/PwaPrompts';
 import { PathsView } from './components/PathsView';
@@ -140,6 +141,9 @@ export default function App() {
   const [activeBook, setActiveBook] = useState<Book | null>(null);
   const [readerFallbackBook, setReaderFallbackBook] = useState<Book | null>(null);
   const [readerMode, setReaderMode] = useState<ReaderViewMode | undefined>(undefined);
+  const [licenseAccepted, setLicenseAccepted] = useState<boolean>(() =>
+    hasAcceptedLicense()
+  );
   const [sourcesOpen, setSourcesOpen] = useState(false);
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountUser, setAccountUser] = useState<AccountUser | null>(null);
@@ -717,6 +721,10 @@ export default function App() {
       ? booksById.get(view.bookId) ||
         (readerFallbackBook?.id === view.bookId ? readerFallbackBook : null)
       : null;
+
+  if (!licenseAccepted) {
+    return <LicenseGate onAccept={() => setLicenseAccepted(true)} />;
+  }
 
   return (
     <div className="min-h-screen flex flex-col bg-[#0e0e10] text-[#faf9f6]">
