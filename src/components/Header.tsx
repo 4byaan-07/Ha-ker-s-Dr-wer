@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Archive, Menu, Search, X } from 'lucide-react';
+import { Archive, Menu, Search, User, X } from 'lucide-react';
 import { AppView } from '../types/library';
 
 interface HeaderProps {
@@ -7,6 +7,9 @@ interface HeaderProps {
   shelfCount: number;
   streakCount?: number;
   onNavigate: (view: AppView) => void;
+  accountAvatarUrl?: string;
+  accountName?: string;
+  onOpenAccount?: () => void;
 }
 
 export function HackersDrawerLogo() {
@@ -43,6 +46,9 @@ export function Header({
   shelfCount,
   streakCount = 0,
   onNavigate,
+  accountAvatarUrl = '',
+  accountName = 'Guest',
+  onOpenAccount,
 }: HeaderProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -131,6 +137,27 @@ export function Header({
             <span>Search</span>
           </a>
 
+
+          <button
+            type="button"
+            onClick={onOpenAccount}
+            aria-label={`Account and settings (${accountName})`}
+            className="inline-flex items-center gap-2 rounded-full border border-white/15 py-1 pl-1 pr-3 text-xs font-bold text-[#faf9f6] transition-colors hover:bg-[#232325]"
+          >
+            {accountAvatarUrl ? (
+              <img
+                src={accountAvatarUrl}
+                alt=""
+                className="h-7 w-7 rounded-full object-cover"
+                referrerPolicy="no-referrer"
+              />
+            ) : (
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#232325]">
+                <User className="h-4 w-4 text-[#bdbdc3]" aria-hidden="true" />
+              </span>
+            )}
+            <span className="max-w-[90px] truncate">{accountName}</span>
+          </button>
           <button
             type="button"
             onClick={() => handleNav({ page: 'shelf' })}
@@ -181,6 +208,21 @@ export function Header({
               {item.label}
             </a>
           ))}
+          <button
+            type="button"
+            onClick={() => { setMobileOpen(false); onOpenAccount?.(); }}
+            className="flex items-center gap-3 px-3 py-2.5 rounded-md text-[15px] text-[#faf9f6] hover:bg-[#1a1a1d] text-left"
+          >
+            {accountAvatarUrl ? (
+              <img src={accountAvatarUrl} alt="" className="h-8 w-8 rounded-full object-cover" referrerPolicy="no-referrer" />
+            ) : (
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#232325]">
+                <User className="h-4 w-4 text-[#bdbdc3]" aria-hidden="true" />
+              </span>
+            )}
+            <span className="font-bold">{accountName}</span>
+            <span className="text-sm text-[#8e8e95]">Account &amp; Settings</span>
+          </button>
           <div className="flex items-center gap-3 pt-2 mt-1 border-t border-white/10">
             <a
               href="#search"

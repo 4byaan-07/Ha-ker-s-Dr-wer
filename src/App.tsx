@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { AccountSheet, avatarSrc } from './components/AccountSheet';
 import { BookCarousel } from './components/BookCarousel';
 import { BookCover } from './components/BookCover';
 import { BookModal } from './components/BookModal';
@@ -38,11 +39,25 @@ import {
 import {
   cacheBookOffline,
   clearShelfState,
+  getStorageNamespace,
   loadOfflineCachedBooks,
   loadShelfState,
   removeOfflineBookCache,
   saveShelfState,
+  setStorageNamespace,
 } from './utils/storage';
+import {
+  AccountUser,
+  ProfileState,
+  clearSyncPending,
+  getSupabaseClient,
+  isSupabaseConfigured,
+  loadProfile,
+  markSyncPending,
+  sanitizeProfile,
+  saveProfile,
+  userFromSession,
+} from './utils/account';
 import {
   calculateReadingStreak,
   deleteStudyNote,
@@ -123,6 +138,17 @@ export default function App() {
   const [readerFallbackBook, setReaderFallbackBook] = useState<Book | null>(null);
   const [readerMode, setReaderMode] = useState<ReaderViewMode | undefined>(undefined);
   const [sourcesOpen, setSourcesOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [accountUser, setAccountUser] = useState<AccountUser | null>(null);
+  const [profile, setProfile] = useState<ProfileState>(() => loadProfile('guest'));
+  const [syncStatus, setSyncStatus] = useState(
+    isSupabaseConfigured() ? 'Guest mode' : 'Guest mode · Google login setup pending'
+  );
+  const shelfRef = useRef(shelf);
+  shelfRef.current = shelf;
+  const profileRef = useRef(profile);
+  profileRef.current = profile;
+  const userRef = useRef<AccountUser | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -179,6 +205,136 @@ export default function App() {
   useEffect(() => {
     saveShelfState(shelf);
   }, [shelf]);
+
+  const pushSync = useCallback(async () => {
+    const user = userRef.current;
+    if (!user || !isSupabaseConfigured()) return;
+    if (!navigator.onLine) {
+      markSyncPending();
+      setSyncStatus('Offline · changes queue mein hain');
+      return;
+    }
+    try {
+      setSyncStatus('Syncing…');
+      const client = await getSupabaseClient();
+      const { error } = await client.from('drawer_state').upsert({
+        user_id: user.id,
+        shelf: shelfRef.current,
+        profile: sanitizeProfile(profileRef.current),
+        updated_at: new Date().toISOString(),
+      });
+      if (error) throw error;
+      clearSyncPending();
+      setSyncStatus('Synced ✅');
+    } catch {
+      markSyncPending();
+      setSyncStatus('Sync pending · dobara try hoga');
+    }
+  }, []);
+
+  // Debounced cloud push when signed in
+  useEffect(() => {
+    if (!accountUser) return;
+    const t = setTimeout(() => void pushSync(), 1500);
+    return () => clearTimeout(t);
+  }, [shelf, profile, accountUser, pushSync]);
+
+  useEffect(() => {
+    const onOnline = () => void pushSync();
+    window.addEventListener('online', onOnline);
+    return () => window.removeEventListener('online', onOnline);
+  }, [pushSync]);
+
+  const applyUser = useCallback(async (user: AccountUser | null) => {
+    userRef.current = user;
+    setAccountUser(user);
+    const ns = user ? `google:${user.id}` : 'guest';
+    setStorageNamespace(ns);
+    setShelf(loadShelfState());
+    setProfile(loadProfile(ns));
+    if (!user) {
+      setSyncStatus(
+        isSupabaseConfigured() ? 'Guest mode' : 'Guest mode · Google login setup pending'
+      );
+      return;
+    }
+    setSyncStatus('Syncing…');
+    try {
+      const client = await getSupabaseClient();
+      const { data, error } = await client
+        .from('drawer_state')
+        .select('shelf,profile')
+        .eq('user_id', user.id)
+        .maybeSingle();
+      if (error) throw error;
+      const row = data as { shelf?: ShelfState; profile?: unknown } | null;
+      if (row?.shelf) {
+        // Cloud copy wins on sign-in; it is saved into this user's namespace.
+        setShelf(row.shelf);
+        saveShelfState(row.shelf);
+      }
+      if (row?.profile) {
+        const p = sanitizeProfile(row.profile);
+        setProfile(p);
+        saveProfile(ns, p);
+      }
+      setSyncStatus('Synced ✅');
+    } catch {
+      setSyncStatus('Offline · local data safe hai');
+    }
+  }, []);
+
+  // Session restore (only when Supabase is configured; guest = zero network)
+  useEffect(() => {
+    if (!isSupabaseConfigured()) return;
+    let unsubscribe: (() => void) | undefined;
+    getSupabaseClient()
+      .then(async (client) => {
+        const { data } = await client.auth.getSession();
+        await applyUser(userFromSession(data.session));
+        const sub = client.auth.onAuthStateChange((_e, session) => {
+          void applyUser(userFromSession(session));
+        });
+        unsubscribe = () => sub.data.subscription.unsubscribe();
+      })
+      .catch(() => setSyncStatus('Guest mode'));
+    return () => unsubscribe?.();
+  }, [applyUser]);
+
+  const handleGoogleLogin = async (): Promise<string | null> => {
+    if (!isSupabaseConfigured()) {
+      return 'Google login ka setup abhi pending hai. Guest mode mein sab features chal rahe hain, data isi device par safe hai.';
+    }
+    try {
+      const client = await getSupabaseClient();
+      const { error } = await client.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + window.location.pathname },
+      });
+      return error ? 'Google login start nahi ho saka, dobara try karo.' : null;
+    } catch {
+      return 'Google login start nahi ho saka, dobara try karo.';
+    }
+  };
+
+  const handleSignOut = async () => {
+    try {
+      if (isSupabaseConfigured()) {
+        const client = await getSupabaseClient();
+        await client.auth.signOut();
+      }
+    } catch {
+      // local sign-out below still applies
+    }
+    await applyUser(null);
+    setAccountOpen(false);
+  };
+
+  const handleProfileChange = (p: ProfileState) => {
+    const clean = sanitizeProfile(p);
+    setProfile(clean);
+    saveProfile(getStorageNamespace(), clean);
+  };
 
   useEffect(() => {
     const onHashChange = () => {
@@ -566,6 +722,9 @@ export default function App() {
           shelfCount={shelf.savedBookIds.length}
           streakCount={streak.currentStreak}
           onNavigate={(v) => navigate(v)}
+          accountAvatarUrl={avatarSrc(accountUser, profile)}
+          accountName={accountUser ? accountUser.name : 'Guest'}
+          onOpenAccount={() => setAccountOpen(true)}
         />
       )}
 
@@ -916,6 +1075,18 @@ export default function App() {
         onAddToList={toggleBookInList}
         onCreateListAndAdd={(name, bookId) => createList(name, [bookId])}
         onOpenShelf={() => navigate({ page: 'shelf' })}
+      />
+
+      <AccountSheet
+        open={accountOpen}
+        user={accountUser}
+        profile={profile}
+        syncStatus={syncStatus}
+        onClose={() => setAccountOpen(false)}
+        onGoogleLogin={handleGoogleLogin}
+        onSignOut={() => void handleSignOut()}
+        onProfileChange={handleProfileChange}
+        onOpenPrivacy={() => navigate({ page: 'privacy' })}
       />
 
       <SourcesModal

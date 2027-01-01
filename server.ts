@@ -16,7 +16,7 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 
 const googleBooks = new GoogleBooksService(process.env.GOOGLE_BOOKS_API_KEY);
 
-async function startServer() {
+function createApp() {
   const app = express();
   app.disable('x-powered-by');
   app.use(express.json({ limit: '64kb' }));
@@ -203,29 +203,38 @@ async function startServer() {
     }
   );
 
-  if (!IS_PROD) {
-    const { createServer: createViteServer } = await import('vite');
-    const vite = await createViteServer({
-      server: { middlewareMode: true },
-      appType: 'spa',
-    });
-    app.use(vite.middlewares);
-  } else {
-    const distDir = path.resolve(__dirname, 'dist');
-    app.use(express.static(distDir));
-    app.get('*', (_req, res) => {
-      const indexFile = path.join(distDir, 'index.html');
-      if (fs.existsSync(indexFile)) {
-        res.sendFile(indexFile);
-      } else {
-        res.status(404).send('Build output not found');
-      }
-    });
-  }
-
-  app.listen(PORT, '0.0.0.0', () => {
-    console.log(`HackFlix server listening on http://0.0.0.0:${PORT}`);
-  });
+  return app;
 }
 
-startServer();
+const app = createApp();
+export default app;
+
+// Local / self-hosted run only. On Vercel, api/index.ts serves this app
+// as a serverless function and the static build is served by the CDN.
+if (!process.env.VERCEL) {
+  (async () => {
+    if (!IS_PROD) {
+      const { createServer: createViteServer } = await import('vite');
+      const vite = await createViteServer({
+        server: { middlewareMode: true },
+        appType: 'spa',
+      });
+      app.use(vite.middlewares);
+    } else {
+      const distDir = path.resolve(__dirname, 'dist');
+      app.use(express.static(distDir));
+      app.get('*', (_req, res) => {
+        const indexFile = path.join(distDir, 'index.html');
+        if (fs.existsSync(indexFile)) {
+          res.sendFile(indexFile);
+        } else {
+          res.status(404).send('Build output not found');
+        }
+      });
+    }
+
+    app.listen(PORT, '0.0.0.0', () => {
+      console.log(`HackFlix server listening on http://0.0.0.0:${PORT}`);
+    });
+  })();
+}

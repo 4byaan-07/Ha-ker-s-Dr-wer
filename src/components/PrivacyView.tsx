@@ -16,7 +16,7 @@ export function PrivacyView({ onClearData }: PrivacyViewProps) {
   return (
     <article className="max-w-[760px] py-10 sm:py-16 text-[16px] sm:text-[17px] leading-[1.65] text-[#ceced3]">
       <div className="text-sm text-[#bdbdc3] mb-2">
-        Ha¢ker's Dr@wer · Updated 31 December 2026
+        Ha¢ker's Dr@wer · Updated 1 January 2027
       </div>
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#faf9f6] mb-6">
         Privacy Policy
@@ -58,6 +58,46 @@ export function PrivacyView({ onClearData }: PrivacyViewProps) {
           </span>
         )}
       </div>
+
+      <h2 className="text-xl font-bold text-[#faf9f6] mb-2">
+        Google login &amp; sync (optional)
+      </h2>
+      <p className="mb-4">
+        Guest mode is the default and needs no account: everything stays in
+        your browser on this device. If you choose &ldquo;Continue with
+        Google&rdquo;, login is handled by Supabase Auth with Google. We
+        receive only your name, email address, and Google profile picture.
+        Your My Drawer data (saved books, lists, notes, progress, streak,
+        badges, settings, and any profile picture you upload) is then synced
+        to a private Supabase database row that only your account can read or
+        change (row-level security). We never see or store your Google
+        password. We do not sell your data, and we do not use it for ads.
+        Signing out returns you to guest mode; guest data and account data
+        are kept separate on the device.
+      </p>
+      <p className="mb-6">
+        Book covers, discovery, and book details may be fetched from Open
+        Library, Internet Archive, and Google Books when you use those
+        features. Those services receive only the book search or identifier
+        needed for the request.
+      </p>
+
+      <h2 className="text-xl font-bold text-[#faf9f6] mb-2">
+        License — please do not copy
+      </h2>
+      <p className="mb-4">
+        © 2027 Abyaan Basit. All rights reserved. Ha¢ker&apos;s Dr@wer — its
+        code, design, name, mascots, and original curation — may not be
+        copied, republished, redistributed, or sold, in whole or in part,
+        without written permission from Abyaan Basit. Please do not copy this
+        app and paste it as your own.
+      </p>
+      <p className="mb-8">
+        Books, reports, and other third-party content indexed here belong to
+        their respective owners. This app is an index and curation layer; it
+        does not claim ownership of third-party books or reports, and links
+        point to their original sources where applicable.
+      </p>
 
       <h2 className="text-xl font-bold text-[#faf9f6] mb-2">
         Lists you share
