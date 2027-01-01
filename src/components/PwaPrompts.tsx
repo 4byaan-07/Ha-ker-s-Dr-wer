@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Download, RefreshCw, X } from 'lucide-react';
+import { BrandName } from './BrandName';
 import {
   SW_UPDATE_EVENT,
   applyServiceWorkerUpdate,
@@ -90,7 +91,7 @@ export function InstallAppSection() {
       ) : (
         <>
           <p className="mt-1 text-sm leading-relaxed text-[#bdbdc3]">
-            Install Ha¢ker&apos;s Dr@wer on your phone. The app and website
+            Install <BrandName /> on your phone. The app and website
             are one and the same: every website update reaches the app
             automatically, and your books, streaks and badges stay in sync.
           </p>

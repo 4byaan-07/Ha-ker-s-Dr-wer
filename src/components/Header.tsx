@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Archive, Menu, Search, User, X } from 'lucide-react';
 import { AppView } from '../types/library';
+import { BrandName } from './BrandName';
 
 interface HeaderProps {
   view: AppView;
@@ -35,7 +36,7 @@ export function HackersDrawerLogo() {
         <circle cx="14" cy="21.2" r="1.4" fill="#0e0e10" />
       </svg>
       <span className="text-[19px] font-extrabold tracking-tight text-[#faf9f6]">
-        Ha¢ker&apos;s <span className="text-[#d01024]">Dr@wer</span>
+        <BrandName />
       </span>
     </span>
   );

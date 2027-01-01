@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { BookOpen, GitBranch } from 'lucide-react';
 import { AppView } from '../types/library';
+import { BrandName } from './BrandName';
 
 interface HeroProps {
   totalBooks: number;
@@ -597,7 +598,7 @@ export function Hero({ totalBooks, onNavigate }: HeroProps) {
             className="text-[40px] sm:text-[54px] lg:text-[62px] font-extrabold leading-[0.98] tracking-[-0.04em] text-[#faf9f6] mb-4"
             style={{ textWrap: 'balance' }}
           >
-            Ha¢ker&apos;s Dr@wer
+            <BrandName />
           </h1>
 
           {/* Rotating feature headline */}

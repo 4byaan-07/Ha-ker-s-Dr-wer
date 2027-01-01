@@ -4,6 +4,7 @@ import { CVE_INDEX, filterCves, findRelatedBooksForCve } from '../data/labsAndCv
 import { REPORT_PLATFORMS, REPORT_VULN_TYPES } from '../data/reports';
 import { Book, BugBountyReport } from '../types/library';
 import { filterReports } from '../utils/catalog';
+import { BrandName } from './BrandName';
 
 interface ReportsViewProps {
   reports: BugBountyReport[];
@@ -230,7 +231,7 @@ export function ReportsView({
                   {related.length > 0 && (
                     <div className="pt-3 border-t border-white/10">
                       <div className="text-[11px] uppercase tracking-wider text-[#8e8e98] mb-2">
-                        Related books in Ha¢ker&apos;s Dr@wer
+                        Related books in <BrandName />
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {related.map((b) => (

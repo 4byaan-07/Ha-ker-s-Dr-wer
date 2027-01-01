@@ -4,6 +4,7 @@ import { ALL_TOPICS } from '../data/books';
 import { CVE_INDEX, findRelatedBooksForCve } from '../data/labsAndCves';
 import { Book, CveEntry, ShelfState } from '../types/library';
 import { evaluateSkillBadges } from '../utils/studyData';
+import { BrandName } from './BrandName';
 
 interface MuseAssistantProps {
   books: Book[];
@@ -132,7 +133,7 @@ export function MuseAssistant({
                 Hey buddy, Muse here 🎩
               </h2>
               <p className="text-xs leading-relaxed text-[#8e8e95]">
-                Built-in helper — picks from your library and drawer, works
+                Built-in helper for <BrandName /> — picks from your library and drawer, works
                 offline, no AI key needed.
               </p>
             </div>

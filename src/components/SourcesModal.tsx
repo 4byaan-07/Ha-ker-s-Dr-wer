@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { CREATOR_PROFILE } from '../data/creator';
+import { BrandName } from './BrandName';
 
 interface SourcesModalProps {
   open: boolean;
@@ -35,7 +36,7 @@ export function SourcesModal({ open, onClose, onClearData }: SourcesModalProps) 
     >
       <div className="flex items-center justify-between gap-4 mb-4">
         <h2 id="sources-title" className="text-xl font-bold text-[#faf9f6]">
-          About Ha¢ker's Dr@wer
+          About <BrandName />
         </h2>
         <button
           type="button"

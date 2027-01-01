@@ -1,4 +1,5 @@
 import { CREATOR_PROFILE } from '../data/creator';
+import { BrandName } from './BrandName';
 
 interface FooterProps {
   totalBooks: number;
@@ -74,8 +75,8 @@ export function Footer({
 
         <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13px]">
           <span>
-            © 2027 Abyaan Basit · All rights reserved · Do not copy or
-            republish without permission
+            <BrandName /> · © 2027 Abyaan Basit · All rights reserved · Do
+            not copy or republish without permission
           </span>
           <span className="tabular-nums">
             {totalBooks.toLocaleString()} catalog records · Refreshed 31/12/2026

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { CREATOR_PROFILE } from '../data/creator';
+import { BrandName } from './BrandName';
 
 interface PrivacyViewProps {
   onClearData: () => void;
@@ -16,7 +17,7 @@ export function PrivacyView({ onClearData }: PrivacyViewProps) {
   return (
     <article className="max-w-[760px] py-10 sm:py-16 text-[16px] sm:text-[17px] leading-[1.65] text-[#ceced3]">
       <div className="text-sm text-[#bdbdc3] mb-2">
-        Ha¢ker's Dr@wer · Updated 1 January 2027
+        <BrandName /> · Updated 1 January 2027
       </div>
       <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight text-[#faf9f6] mb-6">
         Privacy Policy
@@ -31,14 +32,14 @@ export function PrivacyView({ onClearData }: PrivacyViewProps) {
         >
           {CREATOR_PROFILE.name}
         </a>{' '}
-        maintains this Ha¢ker's Dr@wer cybersecurity library edition. You can browse without an account. All catalog searches and filters run directly in your browser without tracking profiles or advertising cookies.
+        maintains this <BrandName /> cybersecurity library edition. You can browse without an account. All catalog searches and filters run directly in your browser without tracking profiles or advertising cookies.
       </p>
 
       <h2 className="text-xl font-bold text-[#faf9f6] mb-2">
         Your reading data
       </h2>
       <p className="mb-4">
-        Ha¢ker's Dr@wer uses browser local storage on your device to remember your shelf, custom lists, notes, reading streak, offline-cached guides, and text size. When you open your own PDF or text document, the reader renders it locally in your browser without uploading it to any server.
+        <BrandName /> uses browser local storage on your device to remember your shelf, custom lists, notes, reading streak, offline-cached guides, and text size. When you open your own PDF or text document, the reader renders it locally in your browser without uploading it to any server.
       </p>
       <p className="mb-6">
         These records have no automatic expiry. Anyone using the same browser profile may view them. You can clear all locally stored reading data at any time below.
@@ -86,7 +87,7 @@ export function PrivacyView({ onClearData }: PrivacyViewProps) {
         License — please do not copy
       </h2>
       <p className="mb-4">
-        © 2027 Abyaan Basit. All rights reserved. Ha¢ker&apos;s Dr@wer — its
+        © 2027 Abyaan Basit. All rights reserved. <BrandName /> — its
         code, design, name, mascots, and original curation — may not be
         copied, republished, redistributed, or sold, in whole or in part,
         without written permission from Abyaan Basit. Please do not copy this

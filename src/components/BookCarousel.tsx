@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Book } from '../types/library';
 import { formatBookYear } from '../utils/catalog';
 import { BookCover } from './BookCover';
+import { brandText } from './BrandName';
 
 interface BookCarouselProps {
   title: string;
@@ -36,7 +37,7 @@ export function BookCarousel({
     <section className="mb-10 sm:mb-12 relative group/row">
       <div className="flex items-baseline justify-between gap-4 mb-4">
         <h2 className="text-[20px] sm:text-[25px] font-bold tracking-[-0.02em] text-[#faf9f6] tabular-nums">
-          {title}
+          {brandText(title)}
           {typeof count === 'number' && (
             <span className="text-[#bdbdc3] font-semibold">
               {' '}
