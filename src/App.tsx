@@ -7,6 +7,8 @@ import { BrowseView } from './components/BrowseView';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
+import { MuseAssistant } from './components/MuseAssistant';
+import { UpdateToast } from './components/PwaPrompts';
 import { PathsView } from './components/PathsView';
 import { PrivacyView } from './components/PrivacyView';
 import { ReaderView } from './components/ReaderView';
@@ -1094,6 +1096,17 @@ export default function App() {
         onClose={() => setSourcesOpen(false)}
         onClearData={handleClearData}
       />
+
+      {!isReaderView && (
+        <MuseAssistant
+          books={catalogBooks}
+          shelf={shelf}
+          currentStreak={streak.currentStreak}
+          onSelectBook={setActiveBook}
+          onOpenShelf={() => navigate({ page: 'shelf' })}
+        />
+      )}
+      <UpdateToast />
     </div>
   );
 }

@@ -152,3 +152,36 @@ npm start
 - `PORT` — HTTP port (defaults to `3000`).
 - `GOOGLE_BOOKS_API_KEY` — Optional server-side Google Books API key for higher metadata lookup quotas (unauthenticated fallback works automatically).
 - `APP_URL` — Public deployment URL.
+
+---
+
+## Installable App (PWA) — Web and App Stay Interconnected
+
+Ha¢ker's Dr@wer is one codebase that runs as both the website and an
+installable app (Progressive Web App). There is no separate app build to
+maintain:
+
+- **Install:** open https://hackers-drawer.vercel.app in Chrome on Android,
+  then tap **Install app** in Account & Settings, or use the browser menu
+  (⋮ → "Install app" / "Add to Home screen"). On iPhone Safari: Share →
+  "Add to Home Screen".
+- **Automatic updates:** the installed app loads from the same origin as
+  the website. Every website deploy updates the app through the service
+  worker — when a new version is ready, the app shows "New version
+  available" with a **Tap to update** button. No reinstall, no app store.
+- **Shared data:** guest and Google-account data live in the same origin
+  storage, so My Drawer books, streaks, badges, notes and profile picture
+  are identical on web and in the installed app. When Supabase is
+  configured (see `SUPABASE-SETUP.md`), the same account also syncs across
+  devices.
+- **Offline:** the app shell and book catalog are cached, so the library
+  opens offline; books saved for offline reading stay available. API
+  features (covers, discovery, PDF streaming) need a connection.
+- **Muse assistant:** the floating Muse button opens a built-in helper
+  (Book of the Day, streak/badge status, category recommendations, simple
+  CVE explanations). It runs locally from catalog data — no API key, works
+  offline, and is clearly labeled as a built-in helper, not a live AI chat.
+
+Note: a Play Store APK would need a fresh build and store review for every
+release. The PWA route was chosen so web changes reach the app instantly
+and everything stays interconnected.

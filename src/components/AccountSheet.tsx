@@ -6,6 +6,7 @@ import {
   isSupabaseConfigured,
   processAvatarUpload,
 } from '../utils/account';
+import { InstallAppSection } from './PwaPrompts';
 
 interface AccountSheetProps {
   open: boolean;
@@ -174,6 +175,8 @@ export function AccountSheet({
             {message}
           </p>
         )}
+
+        <InstallAppSection />
 
         <div className="mt-7 flex flex-wrap items-center gap-2 border-t border-white/10 pt-5">
           <button
