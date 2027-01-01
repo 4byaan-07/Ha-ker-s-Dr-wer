@@ -2,8 +2,8 @@
 // Config placeholders are EMPTY on purpose. Abyaan adds the public Project
 // URL + anon public key after creating his Supabase project (see
 // SUPABASE-SETUP.md). Never put a service_role key or password here.
-export const SUPABASE_URL = '';
-export const SUPABASE_ANON_KEY = '';
+export const SUPABASE_URL = 'https://mzzynxdxoitfuwybphkc.supabase.co';
+export const SUPABASE_ANON_KEY = 'sb_publishable_uR1tKTzHC9EaNENU7pO7aA_lS7mPcDF';
 const SUPABASE_CDN =
   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
 
